@@ -5,9 +5,10 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "denselex-rag-pipeline"
 version = "0.1.0"
-description = "Hybrid search RAG pipeline combining Qdrant dense vectors, BM25, RRF fusion, cross-encoder reranking, citation guardrails, and Ragas evaluations."
+description = "Hybrid search RAG pipeline with Qdrant, BM25, RRF, reranking, and Ragas evals."
 readme = "README.md"
-license = { file = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 authors = [{ name = "Mayur Bipin Mishra" }]
 dependencies = [
