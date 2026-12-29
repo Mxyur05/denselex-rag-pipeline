@@ -1,0 +1,58 @@
+{
+  "embed_provider": "hash-384",
+  "rerank_provider": "lexical-cross",
+  "profiles": [
+    {
+      "profile": "dense_raw",
+      "mode": "dense",
+      "rerank": false,
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "mrr": 1.0,
+      "term_recall": 1.0,
+      "oos_refusal_rate": 0.0,
+      "avg_latency_ms": 0.82,
+      "in_scope_count": 10,
+      "oos_count": 2
+    },
+    {
+      "profile": "bm25_raw",
+      "mode": "bm25",
+      "rerank": false,
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "mrr": 1.0,
+      "term_recall": 1.0,
+      "oos_refusal_rate": 0.5,
+      "avg_latency_ms": 0.25,
+      "in_scope_count": 10,
+      "oos_count": 2
+    },
+    {
+      "profile": "hybrid_rrf",
+      "mode": "hybrid",
+      "rerank": false,
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "mrr": 1.0,
+      "term_recall": 1.0,
+      "oos_refusal_rate": 0.0,
+      "avg_latency_ms": 0.77,
+      "in_scope_count": 10,
+      "oos_count": 2
+    },
+    {
+      "profile": "hybrid_rerank",
+      "mode": "hybrid",
+      "rerank": true,
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "mrr": 1.0,
+      "term_recall": 1.0,
+      "oos_refusal_rate": 1.0,
+      "avg_latency_ms": 1.44,
+      "in_scope_count": 10,
+      "oos_count": 2
+    }
+  ]
+}

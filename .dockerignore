@@ -1,0 +1,10 @@
+.venv/
+.git/
+.qdrant_data/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+evals/latest_report.json
+evals/ragas_dataset.json

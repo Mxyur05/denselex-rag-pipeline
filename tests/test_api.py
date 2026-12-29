@@ -12,7 +12,7 @@ def test_api_end_to_end_lifecycle() -> None:
     with TestClient(app) as client:
         h = client.get("/health")
         assert h.status_code == 200
-        assert h.json()["status"] == 0 or h.json()["status"] == "ok"
+        assert h.json()["status"] == "ok"
         assert h.json()["total_chunks"] == 0
 
         ing = client.post(

@@ -1,0 +1,168 @@
+[
+  {
+    "id": "q01",
+    "user_input": "What does error code ERR-429-BUDGET mean and how long do temporary quota increases last?",
+    "retrieved_contexts": [
+      "Budget Rate Limit Errors (ERR-429-BUDGET): When downstream clients receive ERR-429-BUDGET, the per-team token bucket has exhausted its rolling minute allocation. Check the active Redis bucket quota, verify no batch loop is retrying unbuf...",
+      "Why Hybrid Retrieval Beats Single-Channel Search: Pure dense vector search captures paraphrased meaning but can miss exact identifiers such as ERR-429-BUDGET or SLA thresholds. Pure BM25 excels at exact identifiers and acronyms but misse...",
+      "Upstream Provider Failures (ERR-503-UPSTREAM): Error code ERR-503-UPSTREAM signals that both the primary OpenAI route and the secondary Anthropic route failed health probes. The gateway opens the circuit breaker for a 30-second cooldown...",
+      "Branching and Pull Requests: Feature branches follow the naming convention feat/short-slug, fix/short-slug, or docs/short-slug. Every pull request requires passing CI checks, zero ruff errors, and at least one peer approval before mergin..."
+    ],
+    "response": "Budget Rate Limit Errors (ERR-429-BUDGET): When downstream clients receive ERR-429-BUDGET, the per-team token bucket has exhausted its rolling minute allocation. [1] Check the active Redis bucket quota, verify no batch loop is retrying unbuffered prompts, and confirm whether temporary burst approval is authorized by the Platform Lead. [1] Temporary quota increases expire automatically after 60 minutes. [1]",
+    "expected_doc_id": "incident-runbook-md",
+    "expected_terms": [
+      "token bucket",
+      "60 minutes"
+    ]
+  },
+  {
+    "id": "q02",
+    "user_input": "How long is the circuit breaker cooldown on ERR-503-UPSTREAM?",
+    "retrieved_contexts": [
+      "Upstream Provider Failures (ERR-503-UPSTREAM): Error code ERR-503-UPSTREAM signals that both the primary OpenAI route and the secondary Anthropic route failed health probes. The gateway opens the circuit breaker for a 30-second cooldown...",
+      "Budget Rate Limit Errors (ERR-429-BUDGET): When downstream clients receive ERR-429-BUDGET, the per-team token bucket has exhausted its rolling minute allocation. Check the active Redis bucket quota, verify no batch loop is retrying unbuf...",
+      "Refusal Guardrail: When the highest candidate score falls below the configured min_confidence threshold (default 0.22), the pipeline refuses to answer instead of guessing from weak context.",
+      "Why Hybrid Retrieval Beats Single-Channel Search: Pure dense vector search captures paraphrased meaning but can miss exact identifiers such as ERR-429-BUDGET or SLA thresholds. Pure BM25 excels at exact identifiers and acronyms but misse..."
+    ],
+    "response": "Upstream Provider Failures (ERR-503-UPSTREAM): Error code ERR-503-UPSTREAM signals that both the primary OpenAI route and the secondary Anthropic route failed health probes. [1] The gateway opens the circuit breaker for a 30-second cooldown and fails over eligible low-risk requests to the local Ollama fallback cluster. [1] Page the SRE on-call engineer if the cooldown triggers three times within 10 minutes. [1]",
+    "expected_doc_id": "incident-runbook-md",
+    "expected_terms": [
+      "30-second",
+      "ollama"
+    ]
+  },
+  {
+    "id": "q03",
+    "user_input": "Within how many minutes must a P1 outage be acknowledged?",
+    "retrieved_contexts": [
+      "Escalation Ladder: P1 outages require acknowledgment within 5 minutes and a status update every 15 minutes until resolved. P2 degradations require acknowledgment within 30 minutes. Post-incident reviews must be completed within 48 hours...",
+      "Secret Management and Key Rotation: API keys, database credentials, and webhook signing secrets must never be committed to Git repositories. Production API keys rotate every 90 days through the vault automation job, and emergency revocat...",
+      "Upstream Provider Failures (ERR-503-UPSTREAM): Error code ERR-503-UPSTREAM signals that both the primary OpenAI route and the secondary Anthropic route failed health probes. The gateway opens the circuit breaker for a 30-second cooldown...",
+      "Staging Deployment Windows: Standard staging deployments occur Tuesday through Thursday between 10:00 and 16:00 IST. Friday deployments are restricted to verified P1 hotfixes approved by the Engineering Manager."
+    ],
+    "response": "Escalation Ladder: P1 outages require acknowledgment within 5 minutes and a status update every 15 minutes until resolved. [1] P2 degradations require acknowledgment within 30 minutes. [1] Post-incident reviews must be completed within 48 hours of service restoration and archived in the engineering wiki. [1]",
+    "expected_doc_id": "incident-runbook-md",
+    "expected_terms": [
+      "5 minutes"
+    ]
+  },
+  {
+    "id": "q04",
+    "user_input": "How often must production API keys be rotated?",
+    "retrieved_contexts": [
+      "Secret Management and Key Rotation: API keys, database credentials, and webhook signing secrets must never be committed to Git repositories. Production API keys rotate every 90 days through the vault automation job, and emergency revocat...",
+      "Escalation Ladder: P1 outages require acknowledgment within 5 minutes and a status update every 15 minutes until resolved. P2 degradations require acknowledgment within 30 minutes. Post-incident reviews must be completed within 48 hours...",
+      "Canary Rollback Thresholds: Every production release ships to 10% canary traffic for 20 minutes before full rollout. Automated rollback triggers immediately if HTTP 5xx error rate exceeds 1.5% or if p95 query latency rises above 1800 mil...",
+      "Service Level Targets: Tier-1 production APIs carry a 99.95% monthly uptime SLA measured excluding scheduled maintenance. Scheduled maintenance windows run on Sundays from 02:00 to 04:00 IST with at least 72 hours advance notice."
+    ],
+    "response": "Secret Management and Key Rotation: API keys, database credentials, and webhook signing secrets must never be committed to Git repositories. [1] Production API keys rotate every 90 days through the vault automation job, and emergency revocations must finish within 15 minutes of a confirmed leak. [1]",
+    "expected_doc_id": "security-and-retention-md",
+    "expected_terms": [
+      "90 days"
+    ]
+  },
+  {
+    "id": "q05",
+    "user_input": "How long are immutable audit logs retained and what encryption standards apply?",
+    "retrieved_contexts": [
+      "Encryption and Audit Logging: All customer and internal documents are encrypted in transit using TLS 1.3 and at rest using AES-256. Immutable audit logs for document ingestion, deletions, and query access are retained for 365 days before...",
+      "Staging Deployment Windows: Standard staging deployments occur Tuesday through Thursday between 10:00 and 16:00 IST. Friday deployments are restricted to verified P1 hotfixes approved by the Engineering Manager.",
+      "Release Tagging: Stable releases use semantic versioning tags such as v0.1.0, accompanied by changelog entries summarizing retrieval quality, schema changes, and migration notes.",
+      "Local Development Environment: New backend engineers install Python 3.12 or 3.13, create a virtual environment, and install editable dev dependencies before running pytest and ruff. Secrets stay exclusively in local .env files copied fro..."
+    ],
+    "response": "Encryption and Audit Logging: All customer and internal documents are encrypted in transit using TLS 1.3 and at rest using AES-256. [1] Immutable audit logs for document ingestion, deletions, and query access are retained for 365 days before automated cold-storage archival. [1]",
+    "expected_doc_id": "security-and-retention-md",
+    "expected_terms": [
+      "365 days",
+      "tls 1.3",
+      "aes-256"
+    ]
+  },
+  {
+    "id": "q06",
+    "user_input": "When do quarterly RBAC access reviews happen?",
+    "retrieved_contexts": [
+      "Access Reviews: Quarterly RBAC access reviews happen during the first full week of January, April, July, and October. Unapproved service accounts older than 30 days are automatically disabled.",
+      "Encryption and Audit Logging: All customer and internal documents are encrypted in transit using TLS 1.3 and at rest using AES-256. Immutable audit logs for document ingestion, deletions, and query access are retained for 365 days before...",
+      "Escalation Ladder: P1 outages require acknowledgment within 5 minutes and a status update every 15 minutes until resolved. P2 degradations require acknowledgment within 30 minutes. Post-incident reviews must be completed within 48 hours...",
+      "Branching and Pull Requests: Feature branches follow the naming convention feat/short-slug, fix/short-slug, or docs/short-slug. Every pull request requires passing CI checks, zero ruff errors, and at least one peer approval before mergin..."
+    ],
+    "response": "Access Reviews: Quarterly RBAC access reviews happen during the first full week of January, April, July, and October. [1] Unapproved service accounts older than 30 days are automatically disabled. [1]",
+    "expected_doc_id": "security-and-retention-md",
+    "expected_terms": [
+      "january",
+      "april",
+      "july",
+      "october"
+    ]
+  },
+  {
+    "id": "q07",
+    "user_input": "What branch naming conventions are required for pull requests?",
+    "retrieved_contexts": [
+      "Branching and Pull Requests: Feature branches follow the naming convention feat/short-slug, fix/short-slug, or docs/short-slug. Every pull request requires passing CI checks, zero ruff errors, and at least one peer approval before mergin...",
+      "Upstream Provider Failures (ERR-503-UPSTREAM): Error code ERR-503-UPSTREAM signals that both the primary OpenAI route and the secondary Anthropic route failed health probes. The gateway opens the circuit breaker for a 30-second cooldown...",
+      "Release Tagging: Stable releases use semantic versioning tags such as v0.1.0, accompanied by changelog entries summarizing retrieval quality, schema changes, and migration notes.",
+      "Staging Deployment Windows: Standard staging deployments occur Tuesday through Thursday between 10:00 and 16:00 IST. Friday deployments are restricted to verified P1 hotfixes approved by the Engineering Manager."
+    ],
+    "response": "Branching and Pull Requests: Feature branches follow the naming convention feat/short-slug, fix/short-slug, or docs/short-slug. [1] Every pull request requires passing CI checks, zero ruff errors, and at least one peer approval before merging to main. [1]",
+    "expected_doc_id": "engineering-onboarding-md",
+    "expected_terms": [
+      "feat/",
+      "fix/",
+      "docs/"
+    ]
+  },
+  {
+    "id": "q08",
+    "user_input": "When are standard staging deployments allowed?",
+    "retrieved_contexts": [
+      "Staging Deployment Windows: Standard staging deployments occur Tuesday through Thursday between 10:00 and 16:00 IST. Friday deployments are restricted to verified P1 hotfixes approved by the Engineering Manager.",
+      "Budget Rate Limit Errors (ERR-429-BUDGET): When downstream clients receive ERR-429-BUDGET, the per-team token bucket has exhausted its rolling minute allocation. Check the active Redis bucket quota, verify no batch loop is retrying unbuf...",
+      "Encryption and Audit Logging: All customer and internal documents are encrypted in transit using TLS 1.3 and at rest using AES-256. Immutable audit logs for document ingestion, deletions, and query access are retained for 365 days before...",
+      "Escalation Ladder: P1 outages require acknowledgment within 5 minutes and a status update every 15 minutes until resolved. P2 degradations require acknowledgment within 30 minutes. Post-incident reviews must be completed within 48 hours..."
+    ],
+    "response": "Staging Deployment Windows: Standard staging deployments occur Tuesday through Thursday between 10:00 and 16:00 IST. [1] Friday deployments are restricted to verified P1 hotfixes approved by the Engineering Manager. [1]",
+    "expected_doc_id": "engineering-onboarding-md",
+    "expected_terms": [
+      "tuesday",
+      "thursday",
+      "10:00",
+      "16:00"
+    ]
+  },
+  {
+    "id": "q09",
+    "user_input": "What is the Tier-1 monthly uptime SLA and scheduled maintenance window?",
+    "retrieved_contexts": [
+      "Service Level Targets: Tier-1 production APIs carry a 99.95% monthly uptime SLA measured excluding scheduled maintenance. Scheduled maintenance windows run on Sundays from 02:00 to 04:00 IST with at least 72 hours advance notice.",
+      "Staging Deployment Windows: Standard staging deployments occur Tuesday through Thursday between 10:00 and 16:00 IST. Friday deployments are restricted to verified P1 hotfixes approved by the Engineering Manager.",
+      "Why Hybrid Retrieval Beats Single-Channel Search: Pure dense vector search captures paraphrased meaning but can miss exact identifiers such as ERR-429-BUDGET or SLA thresholds. Pure BM25 excels at exact identifiers and acronyms but misse...",
+      "Local Development Environment: New backend engineers install Python 3.12 or 3.13, create a virtual environment, and install editable dev dependencies before running pytest and ruff. Secrets stay exclusively in local .env files copied fro..."
+    ],
+    "response": "Service Level Targets: Tier-1 production APIs carry a 99.95% monthly uptime SLA measured excluding scheduled maintenance. [1] Scheduled maintenance windows run on Sundays from 02:00 to 04:00 IST with at least 72 hours advance notice. [1]",
+    "expected_doc_id": "release-and-sla-policy-md",
+    "expected_terms": [
+      "99.95%",
+      "sundays",
+      "02:00",
+      "04:00"
+    ]
+  },
+  {
+    "id": "q10",
+    "user_input": "What HTTP 5xx error rate or p95 latency triggers an automatic canary rollback?",
+    "retrieved_contexts": [
+      "Canary Rollback Thresholds: Every production release ships to 10% canary traffic for 20 minutes before full rollout. Automated rollback triggers immediately if HTTP 5xx error rate exceeds 1.5% or if p95 query latency rises above 1800 mil...",
+      "Budget Rate Limit Errors (ERR-429-BUDGET): When downstream clients receive ERR-429-BUDGET, the per-team token bucket has exhausted its rolling minute allocation. Check the active Redis bucket quota, verify no batch loop is retrying unbuf...",
+      "Upstream Provider Failures (ERR-503-UPSTREAM): Error code ERR-503-UPSTREAM signals that both the primary OpenAI route and the secondary Anthropic route failed health probes. The gateway opens the circuit breaker for a 30-second cooldown...",
+      "Branching and Pull Requests: Feature branches follow the naming convention feat/short-slug, fix/short-slug, or docs/short-slug. Every pull request requires passing CI checks, zero ruff errors, and at least one peer approval before mergin..."
+    ],
+    "response": "Canary Rollback Thresholds: Every production release ships to 10% canary traffic for 20 minutes before full rollout. [1] Automated rollback triggers immediately if HTTP 5xx error rate exceeds 1.5% or if p95 query latency rises above 1800 milliseconds for 5 consecutive minutes. [1]",
+    "expected_doc_id": "release-and-sla-policy-md",
+    "expected_terms": [
+      "1.5%",
+      "1800"
+    ]
+  }
+]

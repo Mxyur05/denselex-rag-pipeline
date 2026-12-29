@@ -24,8 +24,13 @@ class Reranker(Protocol):
     ) -> list[tuple[DocumentChunk, float]]: ...
 
 
+def _is_identifier(token: str) -> bool:
+    """Return True for structured codes/thresholds like ERR-429-BUDGET or 99.95."""
+    return any(ch.isdigit() for ch in token) and ("-" in token or "." in token or "_" in token)
+
+
 class LexicalCrossEncoderReranker:
-    """Zero-download reranker scoring term coverage, rarity, bigrams, phrase match, and RRF."""
+    """Zero-download reranker scoring weighted coverage, headings, bigrams, and RRF."""
 
     @property
     def name(self) -> str:
@@ -42,6 +47,7 @@ class LexicalCrossEncoderReranker:
 
         q_tokens = tokenize(query, drop_stopwords=True, stem=True)
         q_unique = list(dict.fromkeys(q_tokens))
+        q_set = set(q_unique)
         q_bigrams = {(q_tokens[i], q_tokens[i + 1]) for i in range(len(q_tokens) - 1)}
         q_phrase = " ".join(tokenize(query, drop_stopwords=False, stem=False))
 
@@ -49,11 +55,12 @@ class LexicalCrossEncoderReranker:
         doc_sets = [set(toks) for toks in doc_tokens]
         n_docs = len(candidates)
 
-        idf: dict[str, float] = {}
+        weighted_idf: dict[str, float] = {}
         for qt in q_unique:
             df = sum(1 for ds in doc_sets if qt in ds)
-            idf[qt] = math.log((n_docs + 1.5) / (df + 0.5)) + 0.25
-        total_idf = sum(idf.values()) or 1.0
+            base_idf = math.log((n_docs + 1.5) / (df + 0.5)) + 0.25
+            weighted_idf[qt] = base_idf * (2.0 if _is_identifier(qt) else 1.0)
+        total_idf = sum(weighted_idf.values()) or 1.0
 
         max_rrf = max(score for _, score in candidates) or 1.0
         scored: list[tuple[DocumentChunk, float]] = []
@@ -61,7 +68,7 @@ class LexicalCrossEncoderReranker:
         for idx, (chunk, rrf_score) in enumerate(candidates):
             toks = doc_tokens[idx]
             d_set = doc_sets[idx]
-            matched_idf = sum(idf[qt] for qt in q_unique if qt in d_set)
+            matched_idf = sum(weighted_idf[qt] for qt in q_unique if qt in d_set)
             coverage = matched_idf / total_idf
 
             d_bigrams = {(toks[i], toks[i + 1]) for i in range(len(toks) - 1)}
@@ -71,10 +78,14 @@ class LexicalCrossEncoderReranker:
             phrase_hit = 1.0 if len(q_tokens) >= 2 and q_phrase and q_phrase in d_phrase else 0.0
 
             sec_bonus = 0.0
+            id_sec_bonus = 0.0
             if chunk.section:
                 s_set = set(tokenize(chunk.section, drop_stopwords=True, stem=True))
-                if s_set and q_unique:
-                    sec_bonus = len(s_set & set(q_unique)) / len(q_unique)
+                matched_sec = s_set & q_set
+                if matched_sec:
+                    sec_bonus = sum(weighted_idf[qt] for qt in matched_sec) / total_idf
+                    if any(_is_identifier(qt) for qt in matched_sec):
+                        id_sec_bonus = 0.18
 
             rrf_norm = rrf_score / max_rrf
             # Gate the RRF boost by query coverage so single-word off-topic hits still refuse.
@@ -83,10 +94,11 @@ class LexicalCrossEncoderReranker:
                 1.0,
                 max(
                     0.0,
-                    0.54 * coverage
+                    0.48 * coverage
                     + 0.14 * bi_ratio
                     + 0.10 * phrase_hit
-                    + 0.08 * sec_bonus
+                    + 0.12 * sec_bonus
+                    + id_sec_bonus
                     + rrf_term,
                 ),
             )
@@ -103,9 +115,7 @@ class FastEmbedReranker:
         try:
             from fastembed.rerank.cross_encoder import TextCrossEncoder
         except ImportError as exc:
-            raise RuntimeError(
-                "fastembed is not installed. Run: pip install -e '.[ml]'"
-            ) from exc
+            raise RuntimeError("fastembed is not installed. Run: pip install -e '.[ml]'") from exc
         self._model_name = model_name
         self._model = TextCrossEncoder(model_name=model_name)
 

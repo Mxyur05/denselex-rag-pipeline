@@ -13,7 +13,9 @@ def test_slugify_doc_id() -> None:
 
 
 def test_chunk_pages_deterministic_and_overlapping() -> None:
-    text = " ".join([f"Sentence number {i} documents system reliability policy." for i in range(25)])
+    text = " ".join(
+        [f"Sentence number {i} documents system reliability policy." for i in range(25)]
+    )
     pages = [LoadedPage(page=1, text=text, section="Reliability")]
     c1 = chunk_pages(pages, source="policy.md", chunk_size=260, chunk_overlap=60)
     c2 = chunk_pages(pages, source="policy.md", chunk_size=260, chunk_overlap=60)

@@ -64,31 +64,55 @@ def verify_citations(answer: str, max_citation_id: int) -> str:
 
 
 def _extractive_answer(question: str, candidates: list[FusedCandidate]) -> str:
-    """Compose a deterministic, inline-cited extractive answer from top chunks."""
+    """Compose a deterministic, inline-cited extractive answer anchored on top chunks."""
     q_set = set(tokenize(question, drop_stopwords=True, stem=True))
-    ranked: list[tuple[float, int, str]] = []
+    top_score = float(candidates[0].final_score)
+    selected: list[tuple[int, str]] = []
     seen: set[str] = set()
+    covered: set[str] = set()
 
-    for idx, cand in enumerate(candidates, start=1):
-        sentences = [s.strip() for s in _SENTENCE_RE.split(cand.chunk.text) if s.strip()]
-        for sent in sentences:
-            norm = sent.lower()
-            if norm in seen or len(sent) < 20:
+    # Anchor on the highest-ranked chunk first, preserving natural reading order.
+    top_sents = [s.strip() for s in _SENTENCE_RE.split(candidates[0].chunk.text) if s.strip()]
+    top_scored: list[tuple[int, int, str, set[str]]] = []
+    for pos, sent in enumerate(top_sents):
+        if len(sent) < 20:
+            continue
+        s_set = set(tokenize(sent, drop_stopwords=True, stem=True))
+        top_scored.append((len(q_set & s_set), pos, sent.rstrip(), s_set))
+
+    top_picks = sorted(top_scored, key=lambda item: (-item[0], item[1]))[:3]
+    top_picks.sort(key=lambda item: item[1])
+    for _, _, sent, s_set in top_picks:
+        norm = sent.lower()
+        if norm not in seen:
+            seen.add(norm)
+            selected.append((1, sent))
+            covered.update(q_set & s_set)
+
+    # Pull from secondary chunks only if slots remain and they add missing query terms.
+    if len(selected) < 3:
+        missing = q_set - covered
+        extra: list[tuple[float, int, str]] = []
+        for idx, cand in enumerate(candidates[1:], start=2):
+            if cand.final_score < top_score * 0.65:
                 continue
-            s_set = set(tokenize(sent, drop_stopwords=True, stem=True))
-            overlap = len(q_set & s_set)
-            score = overlap * 2.0 + cand.final_score
-            if overlap > 0 or idx == 1:
-                seen.add(norm)
-                ranked.append((score, idx, sent.rstrip()))
+            for sent in (s.strip() for s in _SENTENCE_RE.split(cand.chunk.text) if s.strip()):
+                norm = sent.lower()
+                if norm in seen or len(sent) < 20:
+                    continue
+                s_set = set(tokenize(sent, drop_stopwords=True, stem=True))
+                new_hits = len(missing & s_set)
+                if new_hits > 0:
+                    seen.add(norm)
+                    extra.append((new_hits * 2.0 + cand.final_score, idx, sent.rstrip()))
+        extra.sort(key=lambda item: item[0], reverse=True)
+        for _, idx, sent in extra[: 3 - len(selected)]:
+            selected.append((idx, sent))
 
-    ranked.sort(key=lambda item: item[0], reverse=True)
-    selected = ranked[:3]
     if not selected:
         top_text = make_snippet(candidates[0].chunk.text, limit=300)
         return f"{top_text} [1]"
-    return " ".join(f"{sent} [{idx}]" for _, idx, sent in selected)
-
+    return " ".join(f"{sent} [{idx}]" for idx, sent in selected)
 
 def _format_context(candidates: list[FusedCandidate]) -> str:
     blocks = []
@@ -130,7 +154,7 @@ def _call_openai(settings: Settings, question: str, context: str) -> str:
         "Refuse clearly if unsupported."
     )
     resp = httpx.post(
-        "https://api.openai.com/v1/chat/completions",
+        "[https://api.openai.com/v1/chat/completions](https://api.openai.com/v1/chat/completions)",
         headers={"Authorization": f"Bearer {settings.openai_api_key}"},
         json={
             "model": settings.openai_model,
@@ -154,7 +178,7 @@ def _call_anthropic(settings: Settings, question: str, context: str) -> str:
         "Refuse clearly if unsupported."
     )
     resp = httpx.post(
-        "https://api.anthropic.com/v1/messages",
+        "[https://api.anthropic.com/v1/messages](https://api.anthropic.com/v1/messages)",
         headers={
             "x-api-key": settings.anthropic_api_key,
             "anthropic-version": "2023-06-01",
