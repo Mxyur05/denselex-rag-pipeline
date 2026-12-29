@@ -65,7 +65,7 @@ Evaluated on 3 generated 3-page PDFs (9 pages) with paraphrased questions, exact
 | fastembed (bge + minilm) | `hybrid_rerank` | 67% | 67% | 0.667 | 52% | 100% | 121.88 ms |
 <!-- HARD_BENCH_END -->
 
-> Note: `dense_raw` and `hybrid_rrf` normalize their top fused rank to `1.0` without reranking, so they do not trip the confidence refusal threshold on single-word distractors. Enabling the coverage-gated reranker (`hybrid_rerank`) unlocks clean out-of-scope refusals.
+> Note: `dense_raw` and `hybrid_rrf` normalize their top fused rank to `1.0` without reranking, so they do not trip the confidence refusal threshold on single-word distractors. Enabling the coverage-gated reranker (`hybrid_rerank`) unlocks clean out-of-scope refusals. Use `hybrid_rrf` for best recall and speed (`100%` Page Hit@1, `10.17 ms`), or pair `hybrid_rerank` with tuned `DENSELEX_MIN_CONFIDENCE` when strict out-of-scope refusals take priority.
 
 ## Quickstart (Local)
 
@@ -79,7 +79,7 @@ $env:DENSELEX_AUTO_SEED="true"
 .\.venv\Scripts\python.exe -m uvicorn denselex.api:app --reload
 ```
 
-Open interactive Swagger UI at `[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)`.
+Open interactive Swagger UI at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
 
 ### Optional Backends
 
