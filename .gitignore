@@ -1,0 +1,36 @@
+# Python / virtualenvs
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local vector stores, model caches & uploads
+.qdrant_data/
+.fastembed_cache/
+data/uploads/
+*.sqlite
+*.db
+
+# Generated eval artifacts
+evals/results/latest_run.json
+
+# OS & editors
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

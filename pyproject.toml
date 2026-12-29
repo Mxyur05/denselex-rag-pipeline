@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "denselex-rag-pipeline"
+version = "0.1.0"
+description = "Hybrid search RAG pipeline combining Qdrant dense vectors, BM25, RRF fusion, cross-encoder reranking, citation guardrails, and Ragas evaluations."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "Mayur Bipin Mishra" }]
+dependencies = [
+    "fastapi>=0.136.0",
+    "uvicorn[standard]>=0.34.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+    "python-multipart>=0.0.18",
+    "qdrant-client>=1.16.0",
+    "rank-bm25>=0.2.2",
+    "numpy>=2.0.0",
+    "pymupdf>=1.25.0",
+    "httpx>=0.28.0",
+]
+
+[project.optional-dependencies]
+ml = [
+    "fastembed>=0.7.0",
+]
+eval = [
+    "ragas>=0.4.0",
+    "openai>=1.0.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.9.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
