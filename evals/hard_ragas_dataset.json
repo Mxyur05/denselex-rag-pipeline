@@ -1,0 +1,86 @@
+[
+  {
+    "user_input": "How fast do callers have to wait or back off on ERR-429-SPIKE?",
+    "retrieved_contexts": [
+      "API Gateway and Traffic Limits. Clients that hit ERR-429-SPIKE have tripped the gateway sliding window. Each tenant gets 40 requests per second averaged across a rolling 120-second span. Well-behaved callers must honour the Retry-After h...",
+      "Incident Escalation and On-Call Rotation. For SEV-1 outages, the primary engineer must acknowledge the alert within 7 minutes. If unacknowledged after 15 minutes, paging automatically jumps to the backup SRE. A blameless postmortem write...",
+      "Secrets and Key Rotation. Signing keys used for service-to-service API tokens rotate every 90 days. Break-glass administrator tokens expire automatically after 4 hours. All persisted credentials rely on KMS envelope encryption with AES-2...",
+      "Logging, PII Redaction, and Data Retention. Emails and phone numbers are masked inside log processors prior to sink ingestion. Raw audit logs stay hot for 30 days and move to cold archive for 365 days. Customer erasure requests purge pri..."
+    ],
+    "response": "API Gateway and Traffic Limits. [1] Clients that hit ERR-429-SPIKE have tripped the gateway sliding [1] Well-behaved callers must honour the Retry-After header before issuing retries. [1]",
+    "reference": "ERR-429-SPIKE means the 40 req/sec rolling 120-second window was exceeded; clients must honour the Retry-After header before retrying."
+  },
+  {
+    "user_input": "When does an unacknowledged critical outage wake up the secondary engineer?",
+    "retrieved_contexts": [
+      "Incident Escalation and On-Call Rotation. For SEV-1 outages, the primary engineer must acknowledge the alert within 7 minutes. If unacknowledged after 15 minutes, paging automatically jumps to the backup SRE. A blameless postmortem write...",
+      "Network Isolation and Egress Rules. Production workers allow outbound HTTPS on port 443 only to allowlisted FQDNs. Staging databases never accept direct traffic from developer laptops. Engineers must connect through the WireGuard bastion...",
+      "Maintenance Windows and Endpoint Deprecations. Planned database patching occurs every Sunday from 02:00 to 04:00 UTC. Legacy /v0/ endpoints are retired only after 30 calendar days of advance notice. A deployment freeze starts 24 hours be...",
+      "Logging, PII Redaction, and Data Retention. Emails and phone numbers are masked inside log processors prior to sink ingestion. Raw audit logs stay hot for 30 days and move to cold archive for 365 days. Customer erasure requests purge pri..."
+    ],
+    "response": "Incident Escalation and On-Call Rotation. [1] For SEV-1 outages, the primary engineer must [1] If unacknowledged after 15 minutes, paging automatically [1]",
+    "reference": "Paging escalates to the backup SRE if unacknowledged after 15 minutes."
+  },
+  {
+    "user_input": "What advance warning do teams get before old /v0/ routes disappear?",
+    "retrieved_contexts": [],
+    "response": "I do not have enough grounded context in the indexed documents to answer this reliably.",
+    "reference": "Legacy /v0/ endpoints retire only after 30 calendar days of advance notice."
+  },
+  {
+    "user_input": "How long do emergency admin credentials stay valid?",
+    "retrieved_contexts": [],
+    "response": "I do not have enough grounded context in the indexed documents to answer this reliably.",
+    "reference": "Break-glass administrator tokens expire automatically after 4 hours."
+  },
+  {
+    "user_input": "How are personal emails and phone numbers protected in telemetry?",
+    "retrieved_contexts": [],
+    "response": "I do not have enough grounded context in the indexed documents to answer this reliably.",
+    "reference": "Emails and phone numbers are masked inside log processors before ingestion."
+  },
+  {
+    "user_input": "Can developers reach staging databases straight from their laptops?",
+    "retrieved_contexts": [
+      "Network Isolation and Egress Rules. Production workers allow outbound HTTPS on port 443 only to allowlisted FQDNs. Staging databases never accept direct traffic from developer laptops. Engineers must connect through the WireGuard bastion...",
+      "Maintenance Windows and Endpoint Deprecations. Planned database patching occurs every Sunday from 02:00 to 04:00 UTC. Legacy /v0/ endpoints are retired only after 30 calendar days of advance notice. A deployment freeze starts 24 hours be...",
+      "Sandbox Quotas and Trial Limits. Evaluation workspaces cap at 500 indexed pages and 2 concurrent upload jobs. Idle trial sandboxes pause automatically after 14 days without API activity. Paused trial storage is purged permanently after 4...",
+      "Logging, PII Redaction, and Data Retention. Emails and phone numbers are masked inside log processors prior to sink ingestion. Raw audit logs stay hot for 30 days and move to cold archive for 365 days. Customer erasure requests purge pri..."
+    ],
+    "response": "Network Isolation and Egress Rules. [1] Production workers allow outbound HTTPS on port 443 only to [1] Staging databases never accept direct traffic from developer laptops. [1]",
+    "reference": "No; engineers must connect through the WireGuard bastion host."
+  },
+  {
+    "user_input": "What compensation applies when monthly availability drops below 99.90%?",
+    "retrieved_contexts": [
+      "Uptime Commitments and Service Credits. Enterprise subscriptions carry a 99.95% monthly availability guarantee. Monthly availability falling below 99.90% triggers a 10% invoice credit. Scheduled Sunday maintenance windows are excluded fr...",
+      "Invoice Disputes and Usage Metering. Consumption is metered per 1,000 processed tokens and rounded up hourly. Teams have 14 calendar days from the statement date to contest any line item. Approved wire-transfer refunds settle within 10 b...",
+      "Incident Escalation and On-Call Rotation. For SEV-1 outages, the primary engineer must acknowledge the alert within 7 minutes. If unacknowledged after 15 minutes, paging automatically jumps to the backup SRE. A blameless postmortem write...",
+      "API Gateway and Traffic Limits. Clients that hit ERR-429-SPIKE have tripped the gateway sliding window. Each tenant gets 40 requests per second averaged across a rolling 120-second span. Well-behaved callers must honour the Retry-After h..."
+    ],
+    "response": "Enterprise subscriptions carry a 99.95% monthly [1] availability guarantee. [1] Monthly availability falling below 99.90% triggers a 10% invoice credit. [1]",
+    "reference": "Availability below 99.90% triggers a 10% invoice credit."
+  },
+  {
+    "user_input": "How many days do customers have to challenge a billing statement?",
+    "retrieved_contexts": [
+      "Invoice Disputes and Usage Metering. Consumption is metered per 1,000 processed tokens and rounded up hourly. Teams have 14 calendar days from the statement date to contest any line item. Approved wire-transfer refunds settle within 10 b...",
+      "Logging, PII Redaction, and Data Retention. Emails and phone numbers are masked inside log processors prior to sink ingestion. Raw audit logs stay hot for 30 days and move to cold archive for 365 days. Customer erasure requests purge pri...",
+      "Secrets and Key Rotation. Signing keys used for service-to-service API tokens rotate every 90 days. Break-glass administrator tokens expire automatically after 4 hours. All persisted credentials rely on KMS envelope encryption with AES-2...",
+      "Sandbox Quotas and Trial Limits. Evaluation workspaces cap at 500 indexed pages and 2 concurrent upload jobs. Idle trial sandboxes pause automatically after 14 days without API activity. Paused trial storage is purged permanently after 4..."
+    ],
+    "response": "Invoice Disputes and Usage Metering. [1] Teams have 14 calendar days from the statement date to contest any line item. [1] Approved wire-transfer refunds settle within 10 business days. [1]",
+    "reference": "Teams have 14 calendar days from the statement date to contest line items."
+  },
+  {
+    "user_input": "When does an unused free trial workspace get deleted for good?",
+    "retrieved_contexts": [
+      "Sandbox Quotas and Trial Limits. Evaluation workspaces cap at 500 indexed pages and 2 concurrent upload jobs. Idle trial sandboxes pause automatically after 14 days without API activity. Paused trial storage is purged permanently after 4...",
+      "Maintenance Windows and Endpoint Deprecations. Planned database patching occurs every Sunday from 02:00 to 04:00 UTC. Legacy /v0/ endpoints are retired only after 30 calendar days of advance notice. A deployment freeze starts 24 hours be...",
+      "Logging, PII Redaction, and Data Retention. Emails and phone numbers are masked inside log processors prior to sink ingestion. Raw audit logs stay hot for 30 days and move to cold archive for 365 days. Customer erasure requests purge pri...",
+      "Incident Escalation and On-Call Rotation. For SEV-1 outages, the primary engineer must acknowledge the alert within 7 minutes. If unacknowledged after 15 minutes, paging automatically jumps to the backup SRE. A blameless postmortem write..."
+    ],
+    "response": "Sandbox Quotas and Trial Limits. [1] Idle trial sandboxes pause automatically after 14 days without API activity. [1] Paused trial storage is purged permanently after 45 days. [1]",
+    "reference": "Paused trial storage is purged permanently after 45 days."
+  }
+]

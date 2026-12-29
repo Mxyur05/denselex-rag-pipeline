@@ -1,0 +1,74 @@
+{
+  "results": [
+    {
+      "stack": "hash-384 + lexical",
+      "profile": "dense_raw",
+      "doc_hit_at_1": 0.8889,
+      "page_hit_at_1": 0.6667,
+      "mrr": 0.9444,
+      "term_recall": 0.5185,
+      "oos_refusal_rate": 0.0,
+      "avg_latency_ms": 1.49
+    },
+    {
+      "stack": "hash-384 + lexical",
+      "profile": "bm25_raw",
+      "doc_hit_at_1": 1.0,
+      "page_hit_at_1": 1.0,
+      "mrr": 1.0,
+      "term_recall": 0.7407,
+      "oos_refusal_rate": 0.3333,
+      "avg_latency_ms": 0.33
+    },
+    {
+      "stack": "hash-384 + lexical",
+      "profile": "hybrid_rrf",
+      "doc_hit_at_1": 0.8889,
+      "page_hit_at_1": 0.7778,
+      "mrr": 0.9444,
+      "term_recall": 0.6296,
+      "oos_refusal_rate": 0.0,
+      "avg_latency_ms": 1.48
+    },
+    {
+      "stack": "hash-384 + lexical",
+      "profile": "hybrid_rerank",
+      "doc_hit_at_1": 0.4444,
+      "page_hit_at_1": 0.4444,
+      "mrr": 0.4444,
+      "term_recall": 0.3519,
+      "oos_refusal_rate": 1.0,
+      "avg_latency_ms": 1.78
+    },
+    {
+      "stack": "fastembed (bge + minilm)",
+      "profile": "dense_raw",
+      "doc_hit_at_1": 1.0,
+      "page_hit_at_1": 0.8889,
+      "mrr": 1.0,
+      "term_recall": 0.6296,
+      "oos_refusal_rate": 0.0,
+      "avg_latency_ms": 10.57
+    },
+    {
+      "stack": "fastembed (bge + minilm)",
+      "profile": "hybrid_rrf",
+      "doc_hit_at_1": 1.0,
+      "page_hit_at_1": 1.0,
+      "mrr": 1.0,
+      "term_recall": 0.7407,
+      "oos_refusal_rate": 0.0,
+      "avg_latency_ms": 10.17
+    },
+    {
+      "stack": "fastembed (bge + minilm)",
+      "profile": "hybrid_rerank",
+      "doc_hit_at_1": 0.6667,
+      "page_hit_at_1": 0.6667,
+      "mrr": 0.6667,
+      "term_recall": 0.5185,
+      "oos_refusal_rate": 1.0,
+      "avg_latency_ms": 121.88
+    }
+  ]
+}

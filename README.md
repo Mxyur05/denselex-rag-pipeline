@@ -47,6 +47,22 @@ Measured on `data/sample_docs/` against `evals/golden_qa.json` (`hash-384` + `le
 | `hybrid_rerank` | 100% | 100% | 1.000 | 100% | 100% | 1.44 ms |
 <!-- BENCHMARK_END -->
 
+### Harder Multi-Page PDF & Paraphrase Benchmark
+
+Evaluated on 3 generated 3-page PDFs (9 pages) with paraphrased questions, exact codes, page-level Hit@1, and tricky tech-keyword refusals (`evals/hard_ragas_dataset.json` exports Ragas `SingleTurnSample` rows with `reference` ground truths):
+
+<!-- HARD_BENCH_START -->
+| Stack | Profile | Doc Hit@1 | Page Hit@1 | MRR | Term Recall | OOS Refusal | Latency |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| hash-384 + lexical | `dense_raw` | 89% | 67% | 0.944 | 52% | 0% | 1.49 ms |
+| hash-384 + lexical | `bm25_raw` | 100% | 100% | 1.000 | 74% | 33% | 0.33 ms |
+| hash-384 + lexical | `hybrid_rrf` | 89% | 78% | 0.944 | 63% | 0% | 1.48 ms |
+| hash-384 + lexical | `hybrid_rerank` | 44% | 44% | 0.444 | 35% | 100% | 1.78 ms |
+| fastembed (bge + minilm) | `dense_raw` | 100% | 89% | 1.000 | 63% | 0% | 10.57 ms |
+| fastembed (bge + minilm) | `hybrid_rrf` | 100% | 100% | 1.000 | 74% | 0% | 10.17 ms |
+| fastembed (bge + minilm) | `hybrid_rerank` | 67% | 67% | 0.667 | 52% | 100% | 121.88 ms |
+<!-- HARD_BENCH_END -->
+
 > Note: `dense_raw` and `hybrid_rrf` normalize their top fused rank to `1.0` without reranking, so they do not trip the confidence refusal threshold on single-word distractors. Enabling the coverage-gated reranker (`hybrid_rerank`) unlocks clean out-of-scope refusals.
 
 ## Quickstart (Local)
@@ -122,7 +138,7 @@ curl -X POST http://127.0.0.1:8000/v1/query \
 
 ## Roadmap
 
-* Benchmark `fastembed` (`BAAI/bge-small-en-v1.5` + `ms-marco-MiniLM-L-6-v2`) vs offline baseline on a larger PDF corpus.
+* Benchmark `fastembed` (`BAAI/bge-small-en-v1.5` + `Xenova/ms-marco-MiniLM-L-6-v2`) vs offline baseline on a larger PDF corpus.
 * Add OCR fallback via PyMuPDF / EasyOCR for scanned PDFs.
 * Wire streaming SSE responses for Ollama/OpenAI/Anthropic generation.
 * Add per-tenant collection isolation and API-key middleware.

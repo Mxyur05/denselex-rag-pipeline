@@ -134,7 +134,7 @@ class FastEmbedReranker:
         docs = [chunk.text for chunk, _ in candidates]
         raw = list(self._model.rerank(query, docs))
         scored = [
-            (chunk, round(1.0 / (1.0 + math.exp(-float(val))), 6))
+            (chunk, round(1.0 / (1.0 + math.exp(-max(-50.0, min(50.0, float(val))))), 6))
             for (chunk, _), val in zip(candidates, raw, strict=True)
         ]
         scored.sort(key=lambda item: item[1], reverse=True)
