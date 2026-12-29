@@ -138,7 +138,7 @@ curl -X POST http://127.0.0.1:8000/v1/query \
 
 ## Roadmap
 
-* Benchmark `fastembed` (`BAAI/bge-small-en-v1.5` + `Xenova/ms-marco-MiniLM-L-6-v2`) vs offline baseline on a larger PDF corpus.
+* ~~Benchmark `fastembed` (`BAAI/bge-small-en-v1.5` + `Xenova/ms-marco-MiniLM-L-6-v2`) vs offline baseline on a multi-page PDF corpus.~~ *(Completed in `v0.2.0` — see table above.)*
 * Add OCR fallback via PyMuPDF / EasyOCR for scanned PDFs.
 * Wire streaming SSE responses for Ollama/OpenAI/Anthropic generation.
 * Add per-tenant collection isolation and API-key middleware.
