@@ -4,8 +4,6 @@
 
 Hybrid search Retrieval-Augmented Generation (RAG) service combining **Qdrant dense vector search**, **BM25 lexical search**, **Reciprocal Rank Fusion (RRF)**, **pluggable reranking**, and **deterministic `[N]` citation verification with refusal guardrails**.
 
-> Demo video: [denselex-v020-brag.mp4](https://github.com/Mxyur05/denselex-rag-pipeline/releases/download/v0.2.0/denselex-v020-brag.mp4)
-
 Runs **100% offline out of the box** (zero API keys, zero model downloads) using deterministic feature-hashing embeddings, lexical cross-reranking, and Qdrant in-memory mode — and swaps via environment variables to **FastEmbed / Ollama** embeddings, **FastEmbed Cross-Encoder** reranking, **Ollama / OpenAI / Anthropic** generation, and **Qdrant disk/server** persistence.
 
 ## Architecture
